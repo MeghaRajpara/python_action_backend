@@ -1,0 +1,28 @@
+name: Submit B12 Application
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch: # Allows you to run it manually from the Actions tab
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.x'
+
+      - name: Install dependencies
+        run: pip install requests
+
+      - name: Run submission script
+        env:
+          # The script pulls GITHUB_REPOSITORY and GITHUB_RUN_ID automatically
+          SIGNING_SECRET: ${{ secrets.B12_SIGNING_SECRET }}
+          PYTHONUNBUFFERED: 1
+        run: python apply.py
