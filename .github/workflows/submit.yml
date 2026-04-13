@@ -2,7 +2,7 @@ name: Submit B12 Application
 
 on:
   push:
-    branches: [ main ]
+    branches: [ master ]
   workflow_dispatch: # Allows you to run it manually from the Actions tab
 
 jobs:
